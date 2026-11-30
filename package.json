@@ -35,7 +35,7 @@
   },
   "homepage": "https://github.com/ecomplus/storefront#readme",
   "devDependencies": {
-    "@babel/core": "^7.29.13",
+    "@babel/core": "^7.29.16",
     "@babel/eslint-parser": "^7.29.13",
     "@babel/preset-env": "^7.29.14",
     "@commitlint/cli": "^17.8.1",
@@ -49,7 +49,7 @@
     "babel-loader": "^8.4.1",
     "bootstrap": "^4.6.2",
     "browser-sync": "^3.0.4",
-    "caniuse-lite": "^1.0.30001827",
+    "caniuse-lite": "^1.0.30001829",
     "clean-webpack-plugin": "^4.0.0",
     "cross-env": "^7.0.3",
     "css-loader": "^3.6.0",
