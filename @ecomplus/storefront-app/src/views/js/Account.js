@@ -76,6 +76,29 @@ export default {
         .finally(() => this.triggerLoading(false))
     },
 
+    loginFromLink (email, docNumber) {
+      const { ecomPassport } = this
+      email = email.trim().toLowerCase()
+      docNumber = docNumber.replace(/\D/g, '')
+      if (
+        ecomPassport.checkAuthorization() &&
+        ecomPassport.getCustomer().main_email === email
+      ) {
+        return
+      }
+      if (ecomPassport.checkLogin()) {
+        // another customer was logged in on this browser
+        ecomPassport.logout()
+        this.resetAccount()
+      }
+      this.triggerLoading(true)
+      // same steps as the login form: identify by email, then confirm with the doc number
+      ecomPassport.fetchLogin(email)
+        .then(() => ecomPassport.fetchLogin(email, docNumber))
+        .catch(console.error)
+        .finally(() => this.triggerLoading(false))
+    },
+
     viewOrder ({ _id, number }) {
       if (number) {
         this.$router.push({
@@ -93,6 +116,17 @@ export default {
         if (this.ecomPassport.checkAuthorization()) return
         window.location.href = '/app/account'
       }, 1000)
+      return
+    }
+    // link from the admin panel so the store staff can buy on behalf of the customer:
+    // /app/#/account?login_email={email}&login_doc={doc_number}
+    const { login_email: loginEmail, login_doc: loginDoc, ...query } = this.$route.query
+    if (loginEmail || loginDoc) {
+      // drop the customer data from the URL and browser history
+      this.$router.replace({ name: 'account', params: this.$route.params, query })
+      if (loginEmail && loginDoc) {
+        this.loginFromLink(loginEmail, loginDoc)
+      }
     }
   },
 
